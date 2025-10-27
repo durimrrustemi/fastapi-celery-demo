@@ -47,7 +47,7 @@ class JobStatus(BaseModel):
 job_storage: Dict[str, Dict[str, Any]] = {}
 
 
-@app.post("/api/count-primes", response_model=JobResponse)
+@app.post("/api/count-primes", response_model=JobResponse, status_code=202)
 async def count_primes(request: CountPrimesRequest):
     """
     Start a prime counting job.
